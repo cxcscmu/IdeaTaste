@@ -71,6 +71,7 @@ sup { font-size: .68em; }
 .brand { display: flex; align-items: center; gap: 10px; font: 600 18px var(--serif); color: var(--ink); text-decoration: none; }
 .brand-logo { height: 18px; width: auto; display: block; }
 .brand-sep { width: 1px; height: 18px; background: var(--line); }
+.brand-venue { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 700 11.5px var(--sans); letter-spacing: .05em; }
 .topbar nav { display: flex; gap: 22px; margin-left: auto; }
 .topbar nav a { color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500; }
 .topbar nav a:hover { color: var(--ink); }
@@ -121,7 +122,17 @@ h4 { font-size: 18px; font-weight: 600; }
 .affiliations span { display: inline-flex; align-items: center; gap: 9px; }
 .affiliations .logo { height: 22px; width: auto; display: block; }
 .affiliations .logo.mbz { height: 26px; }
-.venue { display: block; width: fit-content; margin: 18px auto 0; padding: 4px 14px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 14.5px; font-weight: 600; letter-spacing: .04em; }
+.news { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 2px; font-family: var(--sans); font-weight: 400; line-height: 1.4; padding: 5px 16px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(90deg, rgba(212,160,40,.14), rgba(47,111,143,.12)); font-size: 14px; color: var(--ink); }
+.news b { color: var(--accent); }
+.news-tag { padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.fw { position: relative; display: inline-block; font-size: 16px; line-height: 1; animation: fw-pop 2.8s ease-in-out infinite; }
+.fw-r { animation-delay: 1.4s; }
+.fw::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; pointer-events: none; opacity: 0;
+  box-shadow: 0 -16px #e0a526, 11px -11px #d9534f, 16px 0 #2f9fc4, 11px 11px #8bc34a, 0 16px #e0a526, -11px 11px #d9534f, -16px 0 #2f9fc4, -11px -11px #9c6ade;
+  animation: fw-burst 2.8s ease-out infinite; animation-delay: inherit; }
+@keyframes fw-pop { 0%, 70%, 100% { transform: scale(1) rotate(0); } 78% { transform: scale(1.3) rotate(-12deg); } 88% { transform: scale(1.05) rotate(6deg); } }
+@keyframes fw-burst { 0%, 70% { opacity: 0; transform: scale(.2); } 78% { opacity: 1; } 100% { opacity: 0; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .fw, .fw::after { animation: none; } }
 [data-theme="dark"] .affiliations .logo, [data-theme="dark"] .brand-logo { filter: brightness(0) invert(1); opacity: .85; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .affiliations .logo,
