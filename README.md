@@ -2,6 +2,7 @@
 
 [![Homepage](https://img.shields.io/badge/homepage-leaderboard-purple)](https://cxcscmu.github.io/IdeaTaste)
 [![Paper](https://img.shields.io/badge/arXiv-2611.03424-red)](https://arxiv.org/abs/2611.03424)
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-green)](https://arxiv.org/abs/2611.03424)
 [![Dataset](https://img.shields.io/badge/dataset-Hugging%20Face-yellow)](https://huggingface.co/datasets/cx-cmu/IdeaTaste)
 [![Areas](https://img.shields.io/badge/areas-4-blue)](#data)
 [![Corpus](https://img.shields.io/badge/corpus-263K%20papers-blue)](#data)
@@ -10,6 +11,8 @@
 
 
 ![IdeaTaste: LLM agents and human researchers read the same literature up to 2025; their citations and their ideas (proposals vs. 2026 papers) are compared by matching, proposals are scored for diversity, and human experts review both blind.](assets/IdeaTaste.png)
+
+**🎉 IdeaTaste has been accepted to ICLR 2027.**
 
 IdeaTaste is a benchmark for research taste. LLM agents read a literature corpus frozen at 2025 and write research proposals; those proposals are then scored against the papers the same communities published in 2026. Proposals and papers are compared both on the literature they cite and on the ideas they state, giving four metrics: citation matching, idea matching, citation diversity and idea diversity.
 
@@ -61,10 +64,10 @@ The paper's settings are the defaults: 300 proposals, 20 steps, and FRONTIER in 
 ## Citation
 
 ```bibtex
-@article{zhong2026ideataste,
-  title   = {IdeaTaste: Do LLMs Share the Research Taste of Human Researchers?},
-  author  = {Zhong, Shanshan and Xu, Chen and Ning, Jingjie and Liu, Zhengzhong and Kumar, Aviral and Xiong, Chenyan},
-  journal = {arXiv preprint arXiv:2611.03424},
-  year    = {2026}
+@inproceedings{zhong2026ideataste,
+  title     = {IdeaTaste: Do LLMs Share the Research Taste of Human Researchers?},
+  author    = {Zhong, Shanshan and Xu, Chen and Ning, Jingjie and Liu, Zhengzhong and Kumar, Aviral and Xiong, Chenyan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```
