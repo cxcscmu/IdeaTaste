@@ -7,7 +7,7 @@
 [![Areas](https://img.shields.io/badge/areas-4-blue)](#data)
 [![Corpus](https://img.shields.io/badge/corpus-263K%20papers-blue)](#data)
 [![Reference](https://img.shields.io/badge/reference-11.6K%20papers-blue)](#data)
-[![License](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-orange)](LICENSE)
 
 
 ![IdeaTaste: LLM agents and human researchers read the same literature up to 2025; their citations and their ideas (proposals vs. 2026 papers) are compared by matching, proposals are scored for diversity, and human experts review both blind.](assets/IdeaTaste.png)

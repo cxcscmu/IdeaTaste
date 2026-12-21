@@ -1,5 +1,7 @@
 ---
-license: mit
+license: other
+license_name: mitnc-1.0
+license_link: https://github.com/cxcscmu/IdeaTaste/blob/main/LICENSE
 pretty_name: IdeaTaste
 configs:
 - config_name: corpus
@@ -81,7 +83,7 @@ Paper ids are OpenAlex work URLs (`https://openalex.org/W…`) or Semantic Schol
 
 ## Sources and licence
 
-Released under the MIT license. Metadata comes from OpenAlex (CC0) and Semantic Scholar. Abstracts remain under their publishers' copyright and are provided for research use.
+Released under the [MIT + NO CLAUDE License (MITNC-1.0)](../LICENSE). Metadata comes from OpenAlex (CC0) and Semantic Scholar. Abstracts remain under their publishers' copyright and are provided for research use.
 
 ## Citation
 
