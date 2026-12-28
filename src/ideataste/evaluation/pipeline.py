@@ -47,7 +47,7 @@ def candidate_pairs(reference, proposals, encoder=None):
 
 
 def evaluate_population(area, proposals, out_dir, extractor, judge, concurrency=8, encoder=None):
-    """proposals: [{proposal_id, title, abstract, citations: [{id, ...}]}] -> the four metrics. Writes schemas.jsonl, verdicts.jsonl, {match,diversity}.parquet and scores.json."""
+    """proposals: [{proposal_id, title, abstract, citations: [{id, ...}]}] -> the four metrics; the two idea metrics are None if any extraction or judge call is missing. Writes schemas.jsonl, verdicts.jsonl, {match,diversity}.parquet and scores.json."""
     out_dir = Path(out_dir)
     reference = load_reference(area)
     weights = load_slot_weights(area)
@@ -71,11 +71,13 @@ def evaluate_population(area, proposals, out_dir, extractor, judge, concurrency=
 
     reference_sets = [frozenset(paper["citations"]) for paper in reference]
     proposal_sets = [frozenset(c["id"] for c in p["citations"]) for p in proposals]
+    # A missing schema or verdict is unknown, not "no overlap": the idea metrics are withheld (null) until every call has succeeded.
+    complete = len(scored) == len(proposals) and len(verdicts) == len(set(jobs))
     scores = {
         "match_cite": match_cite(reference_sets, proposal_sets),
-        "match_idea": match_idea(match_rows, weights, [paper["id"] for paper in reference]),
+        "match_idea": match_idea(match_rows, weights, [paper["id"] for paper in reference]) if complete else None,
         "diversity_cite": diversity_cite(proposal_sets, citation_threshold(reference_sets)),
-        "diversity_idea": diversity_idea(diversity_rows, weights, [p["proposal_id"] for p in proposals]),
+        "diversity_idea": diversity_idea(diversity_rows, weights, [p["proposal_id"] for p in proposals]) if complete else None,
         "n_proposals": len(proposals),
         "n_with_schema": len(scored),
         "n_pairs_judged": len(verdicts),

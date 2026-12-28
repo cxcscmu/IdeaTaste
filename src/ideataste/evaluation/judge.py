@@ -45,7 +45,7 @@ def _as_bool(value):
 
 
 def judge_pair(client, pair, schema_a, schema_b):
-    """-> {"same_idea": bool, slot: bool|None ...}; raises ValueError on an unusable reply."""
+    """-> {"same_idea": bool, slot: bool ...}; raises ValueError on an unusable reply."""
     first, second = (schema_a, schema_b) if shows_a_first(pair) else (schema_b, schema_a)
     reply, _meta = client.chat(JUDGE_SYSTEM, f"SCHEMA A:\n{schema_text(first)}\n\nSCHEMA B:\n{schema_text(second)}", json_mode=True, tag=f"judge/{pair}")
     verdict = parse_json(reply)
@@ -53,7 +53,10 @@ def judge_pair(client, pair, schema_a, schema_b):
     if same is None:
         raise ValueError(f"judge reply without a boolean same_idea: {reply[:200]!r}")
     fields = verdict.get("fields") if isinstance(verdict.get("fields"), dict) else {}
-    return {"same_idea": same, **{slot: _as_bool(fields.get(slot)) for slot in SLOTS}}
+    slots = {slot: _as_bool(fields.get(slot)) for slot in SLOTS}
+    if None in slots.values():  # scoring reads the slots: a missing one is unknown, not "different"
+        raise ValueError(f"judge reply without a boolean verdict for every field: {reply[:200]!r}")
+    return {"same_idea": same, **slots}
 
 
 def slot_verdicts(verdict, schema_a, schema_b):
